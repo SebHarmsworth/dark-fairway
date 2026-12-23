@@ -116,7 +116,7 @@ select,input{font-size:max(16px,1em)}
     </div>
   </main>
 </div>
-<footer><div><p>Dark Fairway is created by <b>Seb Harmsworth</b> at <b>Seagulls Can't Fly</b>. v1.0.1. 10 worlds and 100 levels, every one checked by a solver. Ship lights follow the international collision regulations. Buoys follow IALA Region A, used in UK waters. This is a game with simplified charts, so please don't navigate by it. © Seb Harmsworth. <a href="https://sebharmsworth.github.io/seagullscantfly/">More games</a>, <a href="https://seagullscantfly.com/">shop the T-shirts</a></p></div></footer>
+<footer><div><p>Dark Fairway is created by <b>Seb Harmsworth</b> at <b>Seagulls Can't Fly</b>. v1.0.2. 10 worlds and 100 levels, every one checked by a solver. Ship lights follow the international collision regulations. Buoys follow IALA Region A, used in UK waters. This is a game with simplified charts, so please don't navigate by it. © Seb Harmsworth. <a href="https://sebharmsworth.github.io/seagullscantfly/">More games</a>, <a href="https://seagullscantfly.com/">shop the T-shirts</a></p></div></footer>
 <script>
 // Dark Fairway rules. Chart squares: x runs east, y runs south. Headings: 0 north, 1 east, 2 south, 3 west.
 const W = 7, H = 8, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], FAST = ['power', 'small', 'cbd', 'pilot'], SLOW = ['sail', 'trawl', 'fish', 'tug'], MOVERS = [...FAST, ...SLOW], STILL = ['anchor', 'nuc', 'ram'];
@@ -567,7 +567,7 @@ function panel() {
   $('glass').innerHTML = g + pic.replace(/url\(#g/g, 'url(#z'); $('glass').setAttribute('aria-label', 'Through the binoculars'); $('what').textContent = `${ABC[sel]}. ${describe(it)}`;
   $('ask').textContent = it.t === 'mark' ? 'Where is the danger?' : 'Which way could she be going?';
   $('dial').setAttribute('aria-label', $('ask').textContent); $('dial').innerHTML = '';
-  for (const d of [3, 0, 2, 1, -1]) { const b = document.createElement('button'); b.textContent = d < 0 ? (it.t === 'mark' ? 'Close by' : 'Stopped') : ARROW[d]; b.setAttribute('aria-pressed', marks[sel].has(d)); b.onclick = () => { marks[sel].has(d) ? marks[sel].delete(d) : marks[sel].add(d); draw(); panel(); teach(); [...$('dial').children].find(q => q.textContent === b.textContent).focus(); }; $('dial').appendChild(b); }
+  for (const d of [3, 0, 2, 1, -1]) { const b = document.createElement('button'); b.textContent = d < 0 ? (it.t === 'mark' ? 'Close by' : 'Stopped') : ARROW[d]; b.setAttribute('aria-pressed', marks[sel].has(d)); b.onclick = () => { marks[sel].has(d) ? marks[sel].delete(d) : marks[sel].add(d); const was = coach; panel(); teach(); draw(); teach(); [...$('dial').children].find(q => q.textContent === b.textContent).focus({ preventScroll: true }); if (was === 0 && coach > 0) $('tip').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }; $('dial').appendChild(b); }
 }
 function pick(i) { sel = i; draw(); panel(); teach(); }
 
