@@ -76,7 +76,7 @@ main{display:flex;flex-direction:column;align-items:stretch;gap:8px}
 }
 @media(orientation:landscape) and (max-height:540px){
 :root{--tall:calc(100svh - 16px)}
-.brand,.top{display:none}
+.top{display:none}.brand{position:absolute;top:0;right:0;z-index:5;background:none}.brand nav{padding:6px 10px;gap:8px}.brand nav img{height:32px}.brand nav span{display:none}.brand nav .cta{min-height:36px;padding:0 12px}#side{padding-top:46px}
 main{display:grid;grid-template-columns:calc(var(--tall)*7/8) minmax(0,1fr);grid-template-areas:"chart side" "head side" "say side" "more more";grid-template-rows:auto auto 1fr auto;gap:8px 14px;padding-top:8px}
 #chart{width:calc(var(--tall)*7/8);max-width:none}
 #side{display:flex;gap:8px}#tip{order:0;font-size:15px;line-height:1.35}#acts{order:5}#glass{height:72px}#what{min-height:0;margin:4px 0}.card{padding:8px 12px}
@@ -116,7 +116,7 @@ select,input{font-size:max(16px,1em)}
     </div>
   </main>
 </div>
-<footer><div><p>Dark Fairway is created by <b>Seb Harmsworth</b> at <b>Seagulls Can't Fly</b>. v1.0.2. 10 worlds and 100 levels, every one checked by a solver. Ship lights follow the international collision regulations. Buoys follow IALA Region A, used in UK waters. This is a game with simplified charts, so please don't navigate by it. © Seb Harmsworth. <a href="https://sebharmsworth.github.io/seagullscantfly/">More games</a>, <a href="https://seagullscantfly.com/">shop the T-shirts</a></p></div></footer>
+<footer><div><p>Dark Fairway is created by <b>Seb Harmsworth</b> at <b>Seagulls Can't Fly</b>. v1.0.3. 10 worlds and 100 levels, every one checked by a solver. Ship lights follow the international collision regulations. Buoys follow IALA Region A, used in UK waters. This is a game with simplified charts, so please don't navigate by it. © Seb Harmsworth. <a href="https://sebharmsworth.github.io/seagullscantfly/">More games</a>, <a href="https://seagullscantfly.com/">shop the T-shirts</a></p></div></footer>
 <script>
 // Dark Fairway rules. Chart squares: x runs east, y runs south. Headings: 0 north, 1 east, 2 south, 3 west.
 const W = 7, H = 8, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], FAST = ['power', 'small', 'cbd', 'pilot'], SLOW = ['sail', 'trawl', 'fish', 'tug'], MOVERS = [...FAST, ...SLOW], STILL = ['anchor', 'nuc', 'ram'];
